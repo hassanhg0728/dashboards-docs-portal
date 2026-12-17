@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-portal="dashboards">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
+  <?!= include('Styles'); ?>
+</head>
+<body>
+
+  <!-- HORIZONTAL SWEEP CURTAIN (LEFT -> RIGHT) -->
+  <div class="portal-sweep-curtain" id="portal-sweep-curtain" aria-hidden="true"></div>
+
+  <!-- SIDE DRAWER MENU -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="closeSideMenu()"></div>
+  <aside class="side-drawer" id="side-drawer" aria-label="Personal menu">
+    <div>
+      <div class="drawer-header">
+        <div class="drawer-user-info">
+          <div class="drawer-avatar" id="drawer-avatar">--</div>
+          <div class="drawer-user-texts">
+            <div class="drawer-user-label">Personal Space</div>
+            <div class="drawer-user-name" id="drawer-user-name">Loading...</div>
+            <div class="drawer-user-email" id="drawer-user-email"></div>
+          </div>
+        </div>
+        <button type="button" class="drawer-close-btn" onclick="closeSideMenu()" title="Close menu">×</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="drawer-section-title">Portal</div>
+
+        <!-- 1ST ITEM: ALL DASHBOARDS / DOCS -->
+        <button type="button" class="drawer-nav-item active" id="drawer-opt-all" onclick="selectDrawerMode('ALL')">
+          <span class="drawer-nav-left">
+            <span class="drawer-nav-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+              </svg>
+            </span>
+            <span class="drawer-nav-texts">
+              <span class="drawer-nav-title" id="drawer-all-title">All Dashboards</span>
+              <span class="drawer-nav-sub" id="drawer-all-sub">Complete catalog</span>
+            </span>
+          </span>
+          <span class="drawer-badge" id="badge-all-dashboards">0</span>
+        </button>
+
+        <div class="drawer-divider"></div>
+        <div class="drawer-section-title">My Space</div>
+
+        <button type="button" class="drawer-nav-item" id="drawer-opt-my" onclick="selectDrawerMode('MY_DASHBOARDS')">
+          <span class="drawer-nav-left">
+            <span class="drawer-nav-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+              </svg>
+            </span>
+            <span class="drawer-nav-texts">
+              <span class="drawer-nav-title" id="drawer-my-title">My Dashboards</span>
+              <span class="drawer-nav-sub" id="drawer-my-sub">Dashboards you are responsible for</span>
+            </span>
+          </span>
+          <span class="drawer-badge" id="badge-my-dashboards">0</span>
+        </button>
+
+        <button type="button" class="drawer-nav-item" id="drawer-opt-notes" onclick="selectDrawerMode('MY_NOTES')">
+          <span class="drawer-nav-left">
+            <span class="drawer-nav-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"></path>
+                <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+              </svg>
+            </span>
+            <span class="drawer-nav-texts">
+              <span class="drawer-nav-title">My Notes</span>
+              <span class="drawer-nav-sub">All your private notes</span>
+            </span>
+          </span>
+          <span class="drawer-badge" id="badge-my-notes">0</span>
+        </button>
+
+        <div class="drawer-divider"></div>
+        <div class="drawer-section-title">Management</div>
+
+        <button type="button" class="drawer-nav-item" id="drawer-opt-register" onclick="selectDrawerMode('REGISTER_MATERIAL')">
+          <span class="drawer-nav-left">
+            <span class="drawer-nav-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </span>
+            <span class="drawer-nav-texts">
+              <span class="drawer-nav-title">Register Item</span>
+              <span class="drawer-nav-sub">New dashboard or document</span>
+            </span>
+          </span>
+          <span class="drawer-badge">+</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <span>Corporate Operations</span>
+      <span>Example Company</span>
+    </div>
+  </aside>
+
+  <!-- TOP NAVBAR -->
+  <header class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-left-cluster">
+        <button type="button" class="btn-hamburger" onclick="openSideMenu()" title="Open personal menu" aria-label="Open personal menu">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="brand-cluster" onclick="selectCategory('ALL')">
+          <div class="brand-logo-wrapper" title="Company Logo">
+            <span class="brand-logo-text">Company Logo</span>
+          </div>
+
+          <span class="brand-divider"></span>
+
+          <div class="header-left">
+            <img
+              src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='34' viewBox='0 0 180 34'%3E%3Crect width='180' height='34' fill='%230A0A0A'/%3E%3Ctext x='90.0' y='21.6' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='13' font-weight='700' letter-spacing='1.2' fill='%23F2541B'%3EDASHBOARDS %26amp%3B DOCS%3C/text%3E%3C/svg%3E"
+              alt="Dashboards and Docs Portal logo"
+              style="height: 34px;"
+            >
+          </div>
+        </div>
+      </div>
+
+      <nav class="nav-links" id="nav-categories"></nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" id="btn-theme" onclick="toggleTheme()" title="Enable Night Mode" aria-label="Toggle theme">
+          <span id="theme-icon"></span>
+        </button>
+
+        <div class="user-profile-wrapper">
+          <button type="button" class="user-profile-btn" onclick="toggleProfileDropdown(event)" title="User profile">
+            <span class="user-avatar" id="user-avatar">--</span>
+            <span class="user-name" id="user-name">Loading...</span>
+          </button>
+
+          <div class="user-dropdown" id="user-dropdown">
+            <div class="user-dropdown-role">Signed-in user</div>
+            <div class="user-dropdown-name" id="dropdown-user-name">Loading...</div>
+            <div class="user-dropdown-email" id="dropdown-user-email"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-SCREEN HERO COVER (100VH) + AI ASSISTANT MODE -->
+  <section class="hero-landing" id="hero-home">
+    <div class="hero-landing-backdrop">
+      <!-- Unified canvas: its particles flow from the hero cover into the assistant's neural network -->
+      <canvas id="hero-data-wave" aria-hidden="true"></canvas>
+      <img src="" alt="" class="hero-landing-img" id="hero-landing-img">
+    </div>
+
+    <div class="hero-container">
+      <!-- COVER HEADER -->
+      <div class="hero-intro-copy">
+        <div class="hero-heading-stack">
+          <span class="hero-eyebrow" id="hero-eyebrow-text">
+            <span class="assistant-live-dot"></span>
+            <span id="hero-eyebrow-label">INDICATORS HUB - DASHBOARDS</span>
+          </span>
+
+          <h1 class="hero-title">
+            <span class="portal-mode-word" id="portal-mode-word" role="button" tabindex="0" onclick="togglePortalMode()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePortalMode();}" title="Click to switch between Dashboards and Docs">Dashboards</span> Portal
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle-text">
+            Follow the strategic, operational and annual-goal dashboards of Example Company in one place. Scroll down to reach your most visited dashboards and the full catalog.
+          </p>
+
+          <!-- MINIMAL TRIGGER WITH AN OMNISCIENCE / PREDICTION ICON -->
+          <div class="assistant-launch-wrap">
+            <button type="button" class="btn-assistant-minimal" onclick="openAssistantMode()">
+              <span class="assistant-minimal-glyph" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 12s3.8-6.5 10-6.5S22 12 22 12s-3.8 6.5-10 6.5S2 12 2 12z"></path>
+                  <circle cx="12" cy="12" r="2.8"></circle>
+                  <circle cx="12" cy="12" r="0.8" fill="currentColor"></circle>
+                </svg>
+              </span>
+              <span>Ask AI</span>
+              <span class="assistant-minimal-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="button" class="btn-exit-assistant" onclick="closeAssistantMode()">
+          <span>← Back</span>
+        </button>
+      </div>
+
+      <!-- AI ASSISTANT WORKSPACE -->
+      <div class="assistant-workspace" id="assistant-workspace" aria-label="Ask AI assistant">
+        <!-- LEFT COLUMN: SESSION HISTORY + EXPORT PDF + CLEAR -->
+        <aside class="assistant-history-panel">
+          <div class="assistant-history-header">
+            <span class="assistant-history-title">
+              <span class="assistant-history-title-dot"></span>
+              Session
+            </span>
+            <div class="assistant-history-actions">
+              <button type="button" class="btn-assistant-tool" id="btn-assistant-pdf" onclick="exportAssistantConversationPdf()" title="Export conversation as PDF" disabled>
+                PDF ↓
+              </button>
+              <button type="button" class="btn-assistant-tool" id="btn-assistant-clear" onclick="clearAssistantHistory()" title="Clear conversation" disabled>
+                Clear
+              </button>
+            </div>
+          </div>
+
+          <div class="assistant-base-status-bar">
+            <span id="assistant-base-label">Dashboards Portal</span>
+            <span class="assistant-base-pill" id="assistant-base-summary">Checking...</span>
+          </div>
+
+          <div class="assistant-history-list" id="assistant-history-list">
+            <div class="assistant-history-empty">
+              No queries in the current session.
+            </div>
+          </div>
+        </aside>
+
+        <!-- RIGHT COLUMN: LINE-BY-LINE INTRO + ANSWERS + DIALOG BOX -->
+        <div class="assistant-stage-panel" id="assistant-stage-panel">
+          <div class="assistant-output-area" id="assistant-output-area">
+            <!-- EMPTY STATE: ALWAYS VISIBLE WHEN THERE IS NO CHAT -->
+            <div class="assistant-neural-hero-viz" id="assistant-neural-hero-viz">
+              <div class="assistant-neural-overlay-copy" id="assistant-neural-overlay-copy">
+                <div class="assistant-line-stage" id="assistant-line-stage"></div>
+                <div class="assistant-suggestions-row" id="assistant-suggestions-row"></div>
+              </div>
+            </div>
+
+            <!-- CONVERSATION AND CHART STREAM -->
+            <div class="assistant-messages-stream" id="assistant-messages-stream"></div>
+
+            <!-- COMPACT ANIMATION DURING NEW QUERIES -->
+            <div class="assistant-thinking-inline" id="assistant-thinking-inline">
+              <div class="assistant-mini-synapse" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="assistant-thinking-text" id="assistant-thinking-text">
+                Analyzing authorized data...
+              </span>
+            </div>
+          </div>
+
+          <!-- DIALOG BOX WITH A THIN LIGHT BEAM AT CONSTANT SPEED AROUND IT -->
+          <div class="assistant-input-dock">
+            <div class="assistant-wave-border-shell">
+              <div class="assistant-border-runner" aria-hidden="true"></div>
+              <div class="assistant-border-runner secondary" aria-hidden="true"></div>
+              <div class="assistant-glow-input-box">
+                <textarea
+                  id="assistant-chat-input"
+                  class="assistant-chat-input"
+                  rows="1"
+                  placeholder="Ask AI..."
+                  oninput="autoResizeAssistantInput(this)"
+                  onkeydown="onAssistantInputKeyDown(event)"
+                ></textarea>
+                <button type="button" class="btn-assistant-send" id="btn-assistant-send" onclick="sendAssistantQuestion()" title="Send">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEFAULT BOTTOM STACK (3 KPIs + SCROLL) -->
+      <div class="hero-bottom-stack">
+        <div class="kpi-grid">
+          <div class="kpi-wrapper">
+            <div class="kpi-card" id="kpi-all" onclick="togglePopoverKPI(event, 'popover-catalog')">
+              <div>
+                <div class="kpi-label">Catalog</div>
+                <div class="kpi-value-row">
+                  <span class="kpi-number" id="count-total">0</span>
+                  <span class="kpi-sub"><span class="dot-accent">●</span> <span id="kpi-catalog-sub">Mapped Items</span> ▴</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-popover" id="popover-catalog" onclick="event.stopPropagation()">
+              <div class="popover-header">
+                <span class="popover-title" id="popover-category-title">Dashboards by Category</span>
+                <span class="popover-badge" id="popover-total-label">0 dashboards</span>
+              </div>
+              <div id="popover-catalog-list"></div>
+              <div class="popover-footer">
+                <button type="button" class="popover-link-btn" onclick="selectCategory('ALL'); closeKpiPopovers(); animateToSection('CARROSSEL');">
+                  Show all
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-wrapper">
+            <div class="kpi-card" id="kpi-fav" onclick="togglePopoverKPI(event, 'popover-favorites')">
+              <div>
+                <div class="kpi-label">Favorites</div>
+                <div class="kpi-value-row">
+                  <span class="kpi-number" id="count-fav">0</span>
+                  <span class="kpi-sub"><span class="star-amber">★</span> Your Saved ▴</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-popover" id="popover-favorites" onclick="event.stopPropagation()">
+              <div class="popover-header">
+                <span class="popover-title" id="popover-fav-title">Your Favorite Dashboards</span>
+                <span class="popover-badge" id="popover-fav-label">0 saved</span>
+              </div>
+              <div id="popover-favorites-list"></div>
+              <div class="popover-footer">
+                <button type="button" class="popover-link-btn" onclick="applyQuickFilter('FAVORITES'); closeKpiPopovers(); animateToSection('CARROSSEL');">
+                  Filter favorites on screen
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="kpi-wrapper">
+            <div class="kpi-card" id="kpi-review" onclick="togglePopoverKPI(event, 'popover-review')">
+              <div>
+                <div class="kpi-label">Under Review</div>
+                <div class="kpi-value-row">
+                  <span class="kpi-number" id="count-review">0</span>
+                  <span class="kpi-sub">⚙ In Maintenance ▴</span>
+                </div>
+              </div>
+              <div class="kpi-icon-box muted">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <circle cx="12" cy="12" r="3"></circle>
+                  <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l-.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                </svg>
+              </div>
+            </div>
+
+            <div class="kpi-popover" id="popover-review" onclick="event.stopPropagation()">
+              <div class="popover-header">
+                <span class="popover-title">Under Analysis / Maintenance</span>
+                <span class="popover-badge" id="popover-rev-label">0 items</span>
+              </div>
+              <div id="popover-review-list"></div>
+              <div class="popover-footer">
+                <button type="button" class="popover-link-btn" onclick="applyQuickFilter('REVIEW'); closeKpiPopovers(); animateToSection('CARROSSEL');">
+                  Filter items under review on screen
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <button type="button" class="hero-scroll-indicator" onclick="animateToSection('CARROSSEL')" aria-label="Scroll to most visited">
+          <span>Scroll</span>
+          <svg class="hero-scroll-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT HEADER FOR SPECIFIC CATEGORY TABS -->
+  <section class="category-subhero" id="hero-category" style="display: none;">
+    <div class="category-subhero-inner">
+      <div>
+        <span class="category-subhero-eyebrow" id="subhero-eyebrow">Category • Corporate Operations</span>
+        <h2 class="category-subhero-title" id="subhero-title">General Operations</h2>
+        <p class="category-subhero-desc" id="subhero-desc">Items organized by the area's technical owner.</p>
+      </div>
+      <div class="category-subhero-stats">
+        <span class="subhero-pill">
+          <span class="subhero-pill-dot"></span>
+          <span id="subhero-counter">0 dashboards</span>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3D CAROUSEL: EACH USER'S MOST VISITED -->
+  <section class="most-visited-section" id="section-most-visited" style="display: none;" aria-label="Most visited by you">
+    <div class="mv-header">
+      <div class="mv-title-group">
+        <h3 class="mv-title">
+          <span class="mv-title-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+              <polyline points="17 6 23 6 23 12"></polyline>
+            </svg>
+          </span>
+          Most Visited by You
+        </h3>
+        <span class="mv-user-pill" id="mv-user-badge">User</span>
+      </div>
+
+      <div class="mv-controls">
+        <span class="mv-hint" id="mv-hint-text">Click the center dashboard to open it</span>
+        <button type="button" class="cf-nav-btn" onclick="navigateCarousel(-1)" title="Previous" aria-label="Previous">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <button type="button" class="cf-nav-btn" onclick="navigateCarousel(1)" title="Next" aria-label="Next">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="coverflow-stage" id="coverflow-stage"></div>
+    <div class="cf-dots" id="cf-dots"></div>
+  </section>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-container" id="section-main-catalog">
+    <!-- REGISTRATION SECTION FOR A NEW DOCUMENT / DASHBOARD (SIDE MENU -> MANAGEMENT) -->
+    <section class="register-card-panel" id="section-register-material" style="display: none;">
+      <div class="register-header">
+        <div>
+          <span class="register-eyebrow">Automatic Entry in the Master Spreadsheet</span>
+          <h2 class="register-title" id="reg-title-section">Register New Dashboard</h2>
+          <p class="register-subtitle" id="reg-subtitle-section">
+            Fill in the fields below. The data is saved automatically to the matching tab of the spreadsheet.
+          </p>
+        </div>
+
+        <div class="register-target-tabs">
+          <button type="button" class="register-target-btn active" id="btn-target-dashboard" onclick="toggleRegistrationTarget('DASHBOARD')">
+            Dashboard
+          </button>
+          <button type="button" class="register-target-btn" id="btn-target-document" onclick="toggleRegistrationTarget('DOCUMENT')">
+            Document
+          </button>
+        </div>
+      </div>
+
+      <form id="form-register-material" onsubmit="submitMaterialRegistration(event)">
+        <div class="register-form-grid">
+          <div class="register-field">
+            <label for="reg-title">Title <span class="req">*</span></label>
+            <input type="text" id="reg-title" class="filter-control" required placeholder="E.g.: Operational Efficiency Dashboard">
+          </div>
+
+          <div class="register-field">
+            <label for="reg-link">Access Link <span class="req">*</span></label>
+            <input type="url" id="reg-link" class="filter-control" required placeholder="https://...">
+          </div>
+
+          <div class="register-field">
+            <label for="reg-category">Category <span class="req">*</span></label>
+            <select id="reg-category" class="filter-control" onchange="updateConditionalRegistrationFields()">
+              <option value="General Operations">General Operations</option>
+              <option value="Indicators & Planning">Indicators &amp; Planning</option>
+              <option value="Manuals & Processes">Manuals &amp; Processes</option>
+            </select>
+          </div>
+
+          <div class="register-field" id="group-reg-subcategory" style="display: none;">
+            <label for="reg-subcategory">Subcategory (Indicators &amp; Planning)</label>
+            <select id="reg-subcategory" class="filter-control">
+              <option value="">(None)</option>
+              <option value="Annual Goals">Annual Goals</option>
+            </select>
+          </div>
+
+          <div class="register-field" id="group-reg-type" style="display: none;">
+            <label for="reg-type">Document Type</label>
+            <select id="reg-type" class="filter-control">
+              <option value="">Detect automatically from the link</option>
+              <option value="Google Docs">Google Docs</option>
+              <option value="Google Sheets">Google Sheets</option>
+              <option value="Google Slides">Google Slides</option>
+              <option value="Document">Document</option>
+            </select>
+          </div>
+
+          <div class="register-field">
+            <label for="reg-maintainer">Maintainer <span class="req">*</span></label>
+            <input type="text" id="reg-maintainer" class="filter-control" required placeholder="Technical owner's name">
+          </div>
+
+          <div class="register-field">
+            <label for="reg-status">Initial Status</label>
+            <select id="reg-status" class="filter-control">
+              <option value="Up to date">Up to date</option>
+              <option value="Under review">Under review</option>
+            </select>
+          </div>
+
+          <div class="register-field">
+            <label for="reg-refresh">Refresh Frequency</label>
+            <select id="reg-refresh" class="filter-control">
+              <option value="Daily">Daily</option>
+              <option value="Real Time">Real Time</option>
+              <option value="Weekly">Weekly</option>
+              <option value="Monthly">Monthly</option>
+              <option value="On Demand">On Demand</option>
+            </select>
+          </div>
+
+          <div class="register-field" id="group-reg-source">
+            <label for="reg-source">Source Sheet (Spreadsheet / Tab)</label>
+            <input type="text" id="reg-source" class="filter-control" placeholder="Tab name or link to the Google Sheet with the data">
+          </div>
+
+          <div class="register-field">
+            <label for="reg-tags">Keywords (comma-separated)</label>
+            <input type="text" id="reg-tags" class="filter-control" placeholder="E.g.: operations, indicators, sla, goal">
+          </div>
+
+          <div class="register-field">
+            <label for="reg-image">Image / Cover Link (optional Google Drive)</label>
+            <input type="url" id="reg-image" class="filter-control" placeholder="https://drive.google.com/file/d/...">
+          </div>
+
+          <div class="register-field" id="group-reg-email-owner">
+            <label for="reg-email-owner">Owner Email (Permissions)</label>
+            <input type="email" id="reg-email-owner" class="filter-control" placeholder="user@company.com">
+          </div>
+
+          <div class="register-field" id="group-reg-link-code">
+            <label for="reg-link-code">Source Code Link (optional Apps Script / Git)</label>
+            <input type="url" id="reg-link-code" class="filter-control" placeholder="https://script.google.com/...">
+          </div>
+
+          <div class="register-field full-width">
+            <label for="reg-description">Detailed Description</label>
+            <textarea id="reg-description" class="register-textarea" placeholder="Describe the purpose, main indicators and target audience of this item..."></textarea>
+          </div>
+        </div>
+
+        <div class="register-footer">
+          <div class="register-feedback" id="reg-feedback"></div>
+          <div class="modal-footer-group">
+            <button type="button" class="btn-modal-secondary" onclick="selectDrawerMode('ALL')">
+              Cancel
+            </button>
+            <button type="submit" class="btn-modal-primary" id="btn-submit-registration">
+              Save to Spreadsheet
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- SEARCH AND FILTER PANEL, STICKY AT THE TOP WHEN SCROLLING -->
+    <div class="filter-panel" id="filters-panel">
+      <div class="filter-group">
+        <label for="search-filter">Search by name or keyword:</label>
+        <input
+          type="text"
+          id="search-filter"
+          class="filter-control"
+          placeholder="Type the dashboard name or topic..."
+          oninput="renderDashboards()"
+        >
+      </div>
+
+      <div class="filter-group" id="group-filter-category">
+        <label>Category:</label>
+        <div class="custom-select" id="custom-select-category">
+          <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect(event, 'custom-select-category')">
+            <span class="custom-select-label" id="label-select-category">(All Categories)</span>
+            <span class="custom-select-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="custom-select-menu" id="menu-select-category"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Item status:</label>
+        <div class="custom-select" id="custom-select-status">
+          <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect(event, 'custom-select-status')">
+            <span class="custom-select-label" id="label-select-status">(All Statuses)</span>
+            <span class="custom-select-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="custom-select-menu" id="menu-select-status"></div>
+        </div>
+      </div>
+
+      <div class="filter-group">
+        <label>Sort by:</label>
+        <div class="custom-select" id="custom-select-sort">
+          <button type="button" class="custom-select-trigger" onclick="toggleCustomSelect(event, 'custom-select-order')">
+            <span class="custom-select-label" id="label-select-sort">Name (A - Z)</span>
+            <span class="custom-select-arrow">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </span>
+          </button>
+          <div class="custom-select-menu" id="menu-select-sort">
+            <button type="button" class="custom-select-option selected" onclick="selectOrder('AZ')">
+              <span>Name (A - Z)</span>
+              <span class="custom-select-check">✓</span>
+            </button>
+            <button type="button" class="custom-select-option" onclick="selectOrder('ZA')">
+              <span>Name (Z - A)</span>
+              <span class="custom-select-check" style="visibility:hidden;">✓</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="content-dashboards">
+      <div class="loading-state">Loading portal...</div>
+    </div>
+  </main>
+
+  <!-- MODAL 1: DASHBOARD / DOCUMENT DETAILS -->
+  <div class="modal-backdrop" id="modal-details" onclick="closeDetailsModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div>
+          <span class="modal-category-eyebrow" id="modal-category">CATEGORY</span>
+          <h3 class="modal-title" id="modal-title">TITLE</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeDetailsModal()" title="Close">×</button>
+      </div>
+
+      <div class="modal-meta-grid">
+        <div>
+          <div class="meta-item-label">Item Status</div>
+          <div class="meta-item-value" id="modal-status"></div>
+        </div>
+        <div>
+          <div class="meta-item-label">Refresh / SLA</div>
+          <div class="meta-item-value" id="modal-refresh">-</div>
+        </div>
+        <div>
+          <div class="meta-item-label" id="modal-source-label">Source Sheet</div>
+          <div class="meta-item-value" id="modal-source">-</div>
+        </div>
+        <div>
+          <div class="meta-item-label">Category / Area</div>
+          <div class="meta-item-value" id="modal-area">-</div>
+        </div>
+        <div>
+          <div class="meta-item-label">Maintainer</div>
+          <div class="meta-item-value" id="modal-maintainer">-</div>
+        </div>
+      </div>
+
+      <p class="modal-description" id="modal-description"></p>
+
+      <div class="modal-tags" id="modal-tags"></div>
+
+      <div class="request-code-box" id="request-code-box">
+        <div class="request-code-title">Request access to this dashboard's source code</div>
+        <div class="request-code-sub">
+          The code owner will get an email notification and can approve your request.
+        </div>
+        <div class="request-code-row">
+          <input
+            type="text"
+            id="request-code-reason"
+            class="request-code-input"
+            placeholder="Reason or purpose for the request (optional)..."
+          >
+          <button type="button" class="btn-modal-primary" id="btn-confirm-request" onclick="sendCodeRequest()">
+            Send Request
+          </button>
+          <button type="button" class="btn-modal-secondary" onclick="closeRequestBox()">
+            Cancel
+          </button>
+        </div>
+        <div class="feedback-request" id="feedback-request"></div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-group">
+          <button type="button" class="btn-modal-secondary" id="modal-btn-fav" onclick="toggleModalFavorite()">
+            ☆ Favorite
+          </button>
+          <button type="button" class="btn-modal-secondary" onclick="openNoteFromDetailsModal()">
+            📝 My Notes
+          </button>
+        </div>
+
+        <div class="modal-footer-group">
+          <span id="modal-code-action-slot"></span>
+
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn-modal-primary" id="modal-btn-access" onclick="registerMaterialLinkClick()">
+            Open Item ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: FULL PRIVATE NOTE -->
+  <div class="modal-backdrop" id="modal-note" onclick="closeNoteModal()">
+    <div class="modal-box" onclick="event.stopPropagation()">
+      <div class="modal-top">
+        <div>
+          <span class="modal-category-eyebrow">🔒 Private Note</span>
+          <h3 class="modal-title" id="note-modal-title">TITLE</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="closeNoteModal()" title="Close">×</button>
+      </div>
+
+      <div class="note-private-banner">
+        <span>Visible and editable only by your account</span>
+        <span id="note-modal-date"></span>
+      </div>
+
+      <div id="note-read-mode">
+        <div class="note-full-text" id="note-full-content"></div>
+      </div>
+
+      <div id="note-edit-mode" style="display: none;">
+        <textarea
+          id="note-textarea"
+          class="note-textarea"
+          placeholder="Write your personal notes, business rules, frequent filters or reminders here..."
+        ></textarea>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-footer-group">
+          <button type="button" class="btn-modal-secondary" id="btn-copy-modal-note" onclick="copyModalNote()">
+            📋 Copy Text
+          </button>
+          <button type="button" class="btn-modal-secondary" id="btn-cancel-edit" style="display: none;" onclick="toggleNoteEditMode(false)">
+            Cancel
+          </button>
+        </div>
+
+        <div class="modal-footer-group">
+          <button type="button" class="btn-modal-secondary" id="btn-activate-edit" onclick="toggleNoteEditMode(true)">
+            ✎ Edit Note
+          </button>
+          <button type="button" class="btn-modal-primary" id="btn-save-note" style="display: none;" onclick="saveModalNote()">
+            Save Note
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <?!= include('Scripts'); ?>
+</body>
+</html>

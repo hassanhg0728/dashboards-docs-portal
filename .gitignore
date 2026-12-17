@@ -1,0 +1,7 @@
+# clasp links this folder to YOUR Apps Script project; keep it private
+.clasp.json
+.clasprc.json
+
+node_modules/
+*.log
+.DS_Store

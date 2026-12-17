@@ -1,0 +1,29 @@
+{
+  "name": "dashboards-docs-portal",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dashboards & Docs portal with a permission-aware AI assistant, built on Google Apps Script.",
+  "scripts": {
+    "test": "node test/access.test.js && node test/catalog.test.js && node test/assistant.test.js && node test/materials.test.js && node test/frontend.test.js",
+    "test:e2e": "node test/e2e/portal.e2e.js",
+    "export:sample": "python3 sample-data/export_sample_json.py",
+    "screenshots": "node test/e2e/capture-screenshots.js"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  },
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "google-apps-script",
+    "dashboards",
+    "data-catalog",
+    "permission-aware",
+    "ai-assistant",
+    "gemini",
+    "rag",
+    "clasp"
+  ]
+}
